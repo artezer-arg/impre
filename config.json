@@ -1,0 +1,362 @@
+﻿{
+    "printerSettings":  {
+                            "mode":  "network",
+                            "ipAddress":  "172.17.128.75",
+                            "port":  9100,
+                            "usbPrinterName":  "Zebra ZDesigner",
+                            "dpi":  300,
+                            "labelWidthMm":  38,
+                            "labelHeightMm":  20
+                        },
+    "folderSettings":  {
+                           "pendingPath":  "P:\\13-Sistemas\\Publica\\test\\peding",
+                           "printedPath":  "P:\\13-Sistemas\\Publica\\test\\printed"
+                       },
+    "rules":  {
+                  "PRD":  {
+                              "SD":  {
+                                         "type":  "substring",
+                                         "line":  1,
+                                         "regex":  "",
+                                         "delimiter":  "",
+                                         "index":  0,
+                                         "start":  65,
+                                         "length":  3
+                                     },
+                              "codigo_producto":  {
+                                                      "type":  "substring",
+                                                      "line":  2,
+                                                      "regex":  "",
+                                                      "delimiter":  "",
+                                                      "index":  0,
+                                                      "start":  0,
+                                                      "length":  10
+                                                  },
+                              "fecha_hora":  {
+                                                 "type":  "line",
+                                                 "line":  3,
+                                                 "regex":  "",
+                                                 "delimiter":  "",
+                                                 "index":  0
+                                             },
+                              "descripcion":  {
+                                                  "type":  "line",
+                                                  "line":  4,
+                                                  "regex":  "",
+                                                  "delimiter":  "",
+                                                  "index":  0
+                                              },
+                              "qr":  {
+                                         "type":  "line",
+                                         "line":  5,
+                                         "regex":  "",
+                                         "delimiter":  "",
+                                         "index":  0
+                                     },
+                              "fecha":  {
+                                            "type":  "line",
+                                            "line":  1,
+                                            "regex":  "",
+                                            "delimiter":  "",
+                                            "index":  0
+                                        },
+                              "mano_posicion":  {
+                                                    "type":  "line",
+                                                    "line":  1,
+                                                    "regex":  "",
+                                                    "delimiter":  "",
+                                                    "index":  0
+                                                },
+                              "id":  {
+                                         "type":  "line",
+                                         "line":  1,
+                                         "regex":  "",
+                                         "delimiter":  "",
+                                         "index":  0
+                                     }
+                          },
+                  "ARM":  {
+                              "SD":  {
+                                         "type":  "substring",
+                                         "line":  1,
+                                         "regex":  "",
+                                         "delimiter":  " 63",
+                                         "index":  "3",
+                                         "start":  70,
+                                         "length":  3
+                                     },
+                              "codigo_producto":  {
+                                                      "type":  "substring",
+                                                      "line":  1,
+                                                      "regex":  "",
+                                                      "delimiter":  "\\t",
+                                                      "index":  "2",
+                                                      "start":  77,
+                                                      "length":  18
+                                                  },
+                              "fecha_hora":  {
+                                                 "type":  "substring",
+                                                 "line":  1,
+                                                 "regex":  "",
+                                                 "delimiter":  "\\t",
+                                                 "index":  "0,1",
+                                                 "length":  12,
+                                                 "start":  0
+                                             },
+                              "descripcion":  {
+                                                  "type":  "substring",
+                                                  "line":  1,
+                                                  "regex":  "",
+                                                  "delimiter":  "\\t",
+                                                  "index":  "2",
+                                                  "start":  64,
+                                                  "length":  6
+                                              },
+                              "qr":  {
+                                         "type":  "substring",
+                                         "line":  1,
+                                         "regex":  "",
+                                         "delimiter":  "\\t",
+                                         "index":  "5",
+                                         "start":  59,
+                                         "length":  40
+                                     },
+                              "fecha":  {
+                                            "type":  "substring",
+                                            "line":  1,
+                                            "regex":  "",
+                                            "delimiter":  "",
+                                            "index":  0,
+                                            "start":  15,
+                                            "length":  10
+                                        },
+                              "mano_posicion":  {
+                                                    "type":  "substring",
+                                                    "line":  1,
+                                                    "regex":  "",
+                                                    "delimiter":  "",
+                                                    "index":  0,
+                                                    "start":  73,
+                                                    "length":  4
+                                                },
+                              "id":  {
+                                         "type":  "substring",
+                                         "line":  1,
+                                         "regex":  "",
+                                         "delimiter":  "",
+                                         "index":  0,
+                                         "start":  8,
+                                         "length":  6
+                                     }
+                          },
+                  "ORN":  {
+                              "SD":  {
+                                         "type":  "substring",
+                                         "line":  1,
+                                         "regex":  "",
+                                         "delimiter":  " 63",
+                                         "index":  "3",
+                                         "start":  70,
+                                         "length":  3
+                                     },
+                              "codigo_producto":  {
+                                                      "type":  "substring",
+                                                      "line":  1,
+                                                      "regex":  "",
+                                                      "delimiter":  "\\t",
+                                                      "index":  "2",
+                                                      "start":  77,
+                                                      "length":  18
+                                                  },
+                              "fecha_hora":  {
+                                                 "type":  "substring",
+                                                 "line":  1,
+                                                 "regex":  "",
+                                                 "delimiter":  "\\t",
+                                                 "index":  "0,1",
+                                                 "length":  12,
+                                                 "start":  0
+                                             },
+                              "descripcion":  {
+                                                  "type":  "substring",
+                                                  "line":  1,
+                                                  "regex":  "",
+                                                  "delimiter":  "\\t",
+                                                  "index":  "2",
+                                                  "start":  64,
+                                                  "length":  6
+                                              },
+                              "qr":  {
+                                         "type":  "substring",
+                                         "line":  1,
+                                         "regex":  "",
+                                         "delimiter":  "\\t",
+                                         "index":  "5",
+                                         "start":  59,
+                                         "length":  40
+                                     },
+                              "fecha":  {
+                                            "type":  "substring",
+                                            "line":  1,
+                                            "regex":  "",
+                                            "delimiter":  "",
+                                            "index":  0,
+                                            "start":  15,
+                                            "length":  10
+                                        },
+                              "mano_posicion":  {
+                                                    "type":  "substring",
+                                                    "line":  1,
+                                                    "regex":  "",
+                                                    "delimiter":  "",
+                                                    "index":  0,
+                                                    "start":  73,
+                                                    "length":  4
+                                                },
+                              "id":  {
+                                         "type":  "substring",
+                                         "line":  1,
+                                         "regex":  "",
+                                         "delimiter":  "",
+                                         "index":  0,
+                                         "start":  8,
+                                         "length":  6
+                                     }
+                          }
+              },
+    "templates":  {
+                      "default":  {
+                                      "name":  "Etiqueta Estándar Zebra",
+                                      "width":  449,
+                                      "height":  236,
+                                      "elements":  [
+                                                       {
+                                                           "id":  "el_1780338411125",
+                                                           "type":  "rectangle",
+                                                           "x":  4,
+                                                           "y":  2,
+                                                           "rotation":  0,
+                                                           "w":  111,
+                                                           "h":  121,
+                                                           "border":  3
+                                                       },
+                                                       {
+                                                           "id":  "el_1780338426179",
+                                                           "type":  "rectangle",
+                                                           "x":  238,
+                                                           "y":  1,
+                                                           "rotation":  0,
+                                                           "w":  59,
+                                                           "h":  122,
+                                                           "border":  3
+                                                       },
+                                                       {
+                                                           "id":  "el_1780338460610",
+                                                           "type":  "qr",
+                                                           "x":  129,
+                                                           "y":  10,
+                                                           "rotation":  0,
+                                                           "content":  "{{fecha_hora}}{{qr}}",
+                                                           "size":  3
+                                                       },
+                                                       {
+                                                           "id":  "el_1780338530615",
+                                                           "type":  "text",
+                                                           "x":  14,
+                                                           "y":  94,
+                                                           "rotation":  0,
+                                                           "content":  "{{fecha}}",
+                                                           "fontSize":  20,
+                                                           "bold":  false
+                                                       },
+                                                       {
+                                                           "id":  "el_1780338634619",
+                                                           "type":  "text",
+                                                           "x":  22,
+                                                           "y":  13,
+                                                           "rotation":  0,
+                                                           "content":  "{{SD}}",
+                                                           "fontSize":  34,
+                                                           "bold":  true
+                                                       },
+                                                       {
+                                                           "id":  "el_1780339530729",
+                                                           "type":  "line",
+                                                           "x":  4,
+                                                           "y":  39,
+                                                           "rotation":  0,
+                                                           "w":  108,
+                                                           "h":  0,
+                                                           "border":  2
+                                                       },
+                                                       {
+                                                           "id":  "el_1780339612996",
+                                                           "type":  "text",
+                                                           "x":  17,
+                                                           "y":  134,
+                                                           "rotation":  0,
+                                                           "content":  "{{codigo_producto}}",
+                                                           "fontSize":  27,
+                                                           "bold":  false
+                                                       },
+                                                       {
+                                                           "id":  "el_1780339686622",
+                                                           "type":  "rectangle",
+                                                           "x":  3,
+                                                           "y":  122,
+                                                           "rotation":  0,
+                                                           "w":  294,
+                                                           "h":  44,
+                                                           "border":  3
+                                                       },
+                                                       {
+                                                           "id":  "el_1780342716418",
+                                                           "type":  "text",
+                                                           "x":  244,
+                                                           "y":  98,
+                                                           "rotation":  0,
+                                                           "content":  "{{descripcion}}",
+                                                           "fontSize":  13,
+                                                           "bold":  false
+                                                       },
+                                                       {
+                                                           "id":  "el_1780351335465",
+                                                           "type":  "text",
+                                                           "x":  243,
+                                                           "y":  27,
+                                                           "rotation":  0,
+                                                           "content":  "{{mano_posicion}}",
+                                                           "fontSize":  21,
+                                                           "bold":  false
+                                                       },
+                                                       {
+                                                           "id":  "el_1780351907514",
+                                                           "type":  "text",
+                                                           "x":  15,
+                                                           "y":  67,
+                                                           "rotation":  0,
+                                                           "content":  "{{id}}",
+                                                           "fontSize":  27,
+                                                           "bold":  true
+                                                       },
+                                                       {
+                                                           "id":  "el_1780352026960",
+                                                           "type":  "text",
+                                                           "x":  9,
+                                                           "y":  46,
+                                                           "rotation":  0,
+                                                           "content":  "Secuencia",
+                                                           "fontSize":  15,
+                                                           "bold":  false
+                                                       }
+                                                   ]
+                                  }
+                  },
+    "activeTemplate":  "default",
+    "outputFileSettings":  {
+                               "enabled":  true,
+                               "destinationPath":  "P:\\13-Sistemas\\Publica\\test\\sap",
+                               "fileNameTemplate":  "resultado_{{codigo_producto}}.txt",
+                               "contentTemplate":  "FECHA: {{fecha_hora}}\nCODIGO: {{codigo_producto}}\nSD: {{SD}}{{id}}\nDESCRIPCION: {{descripcion}}"
+                           }
+}

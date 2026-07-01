@@ -1,0 +1,22 @@
+# ZebraLink Git Ignore
+
+# Logs
+logs/
+*.log
+*.jsonl
+
+# Monitor folders (local test files)
+pending/*
+printed/*
+sap/*
+!pending/.gitkeep
+!printed/.gitkeep
+!sap/.gitkeep
+
+# Exclude zip archives
+*.zip
+
+# OS temporary files
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zebra Label Designer & Print Server</title>
+    <!-- Google Fonts: Outfit for modern UI, JetBrains Mono for code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="material-icons-round icon-spin">settings_suggest</span>
+                <h2>ZebraLink</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="tab-dashboard" id="btn-tab-dashboard">
+                    <span class="material-icons-round">dashboard</span>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-btn" data-tab="tab-designer" id="btn-tab-designer">
+                    <span class="material-icons-round">auto_awesome</span>
+                    <span>Diseñador Visual</span>
+                </button>
+                <button class="nav-btn" data-tab="tab-rules" id="btn-tab-rules">
+                    <span class="material-icons-round">table_chart</span>
+                    <span>Reglas de Mapeo</span>
+                </button>
+                <button class="nav-btn" data-tab="tab-settings" id="btn-tab-settings">
+                    <span class="material-icons-round">settings</span>
+                    <span>Configuración</span>
+                </button>
+                <button class="nav-btn" data-tab="tab-manual" id="btn-tab-manual">
+                    <span class="material-icons-round">menu_book</span>
+                    <span>Manual de Uso</span>
+                </button>
+            </nav>
+            <div class="theme-toggle-container" style="margin-bottom: 12px; padding: 0 4px;">
+                <button class="nav-btn btn-full" id="btn-theme-toggle" style="justify-content: flex-start; width: 100%;">
+                    <span class="material-icons-round" id="theme-toggle-icon">dark_mode</span>
+                    <span id="theme-toggle-text">Modo Oscuro</span>
+                </button>
+            </div>
+
+            <div class="printer-status-card">
+                <div class="status-indicator" id="printer-indicator">
+                    <span class="dot"></span>
+                    <span id="printer-indicator-text">Verificando...</span>
+                </div>
+                <div class="details">
+                    <span class="label">Impresora Zebra</span>
+                    <span class="val" id="printer-indicator-details">Cargando...</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- TAB: Dashboard -->
+            <section id="tab-dashboard" class="tab-content active">
+                <header class="section-header">
+                    <h1>Panel de Control</h1>
+                    <p>Monitoreo de archivos en tiempo real e historial de impresión.</p>
+                </header>
+
+                <!-- Cards Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="card-icon cyan"><span class="material-icons-round">folder_zip</span></div>
+                        <div class="card-data">
+                            <h3>Carpeta Entrada</h3>
+                            <p class="val" id="stat-pending-path">pending/</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="card-icon green"><span class="material-icons-round">check_circle</span></div>
+                        <div class="card-data">
+                            <h3>Procesados Hoy</h3>
+                            <p class="val" id="stat-processed-count">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="card-icon red"><span class="material-icons-round">error</span></div>
+                        <div class="card-data">
+                            <h3>Errores de Impresión</h3>
+                            <p class="val" id="stat-error-count">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Log Table -->
+                <div class="glass-panel logs-panel">
+                    <div class="panel-header">
+                        <h2>Historial Reciente de Impresiones</h2>
+                        <button class="btn btn-secondary btn-icon" id="btn-refresh-logs">
+                            <span class="material-icons-round">refresh</span> Refrescar Historial
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="logs-table">
+                            <thead>
+                                <tr>
+                                    <th>Fecha y Hora</th>
+                                    <th>Archivo TXT</th>
+                                    <th>Prefijo</th>
+                                    <th>Datos Extraídos</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="6" class="td-empty">No hay registros de impresión. Coloque archivos .txt en la carpeta <code>pending</code> para iniciar.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: Label Designer -->
+            <section id="tab-designer" class="tab-content">
+                <header class="section-header">
+                    <h1>Diseñador de Etiquetas</h1>
+                    <p>Cree diseños visuales interactivos de etiquetas Zebra ZPL.</p>
+                </header>
+
+                <div class="designer-layout">
+                    <!-- ToolBox Sidebar -->
+                    <div class="designer-toolbox glass-panel">
+                        <h3>Herramientas</h3>
+                        <div class="tool-buttons">
+                            <button class="tool-btn" id="tool-text">
+                                <span class="material-icons-round">title</span> Texto
+                            </button>
+                            <button class="tool-btn" id="tool-barcode">
+                                <span class="material-icons-round">barcode</span> Código 128
+                            </button>
+                            <button class="tool-btn" id="tool-qr">
+                                <span class="material-icons-round">qr_code_2</span> Código QR
+                            </button>
+                            <button class="tool-btn" id="tool-rect">
+                                <span class="material-icons-round">crop_din</span> Rectángulo
+                            </button>
+                            <button class="tool-btn" id="tool-line">
+                                <span class="material-icons-round">horizontal_rule</span> Línea Separadora
+                            </button>
+                        </div>
+
+                        <div class="variables-info">
+                            <h4>Variables Dinámicas</h4>
+                            <p>Use estas variables entre llaves dobles en sus campos de texto y códigos de barras:</p>
+                            <ul id="designer-vars-ul">
+                                <!-- Populated dynamically by app.js -->
+                            </ul>
+                            <small class="tip">Tip: Haga clic en una variable para copiarla.</small>
+                        </div>
+
+                        <!-- Simulador de Datos TXT Directo en el Diseñador -->
+                        <div class="designer-txt-parser" style="margin-top: 16px; border-top: 1px solid var(--glass-border); padding-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+                            <h4 style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px;">Simulador de Datos TXT</h4>
+                            <p style="font-size: 11px; color: var(--text-muted); line-height: 1.4; margin-bottom: 2px;">Pega el contenido de tu archivo TXT para previsualizarlo con datos reales:</p>
+                            
+                            <div class="form-row" style="margin-bottom: 0px; gap: 4px;">
+                                <label for="des-sim-prefix" style="font-size: 11px; font-weight: 600; color: var(--text-muted);">Prefijo de Regla:</label>
+                                <select id="des-sim-prefix" class="form-input select-xs" style="padding: 4px 8px; font-size: 11px; height: 28px; line-height: 1;">
+                                    <option value="PRD">PRD</option>
+                                    <option value="ARM">ARM</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-row" style="margin-bottom: 0px; gap: 4px;">
+                                <label for="des-sim-input" style="font-size: 11px; font-weight: 600; color: var(--text-muted);">Contenido del TXT:</label>
+                                <textarea id="des-sim-input" class="form-input txt-editor" rows="4" style="font-size: 11px; padding: 6px; font-family: 'JetBrains Mono', monospace;" placeholder="Pega el renglón o texto aquí..."></textarea>
+                            </div>
+                            
+                            <button class="btn btn-secondary btn-xs btn-full" id="btn-des-simulate" type="button" style="height: 30px;">
+                                <span class="material-icons-round" style="font-size: 14px;">insights</span> Aplicar Datos al Canvas
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Canvas Workspace Area -->
+                    <div class="designer-workspace">
+                        <div class="workspace-controls glass-panel">
+                            <div class="control-group">
+                                <label for="select-template">Plantilla:</label>
+                                <select id="select-template" class="form-input select-sm">
+                                    <option value="default">Etiqueta Estándar Zebra</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label for="select-zoom">Zoom:</label>
+                                <select id="select-zoom" class="form-input select-sm">
+                                    <option value="1">100%</option>
+                                    <option value="1.5">150%</option>
+                                    <option value="2" selected>200%</option>
+                                    <option value="2.5">250%</option>
+                                    <option value="3">300%</option>
+                                    <option value="4">400%</option>
+                                </select>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-secondary" id="btn-save-template">
+                                    <span class="material-icons-round">save</span> Guardar
+                                </button>
+                                <button class="btn btn-primary" id="btn-print-mock">
+                                    <span class="material-icons-round">print</span> Imprimir Prueba
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Canvas Container -->
+                        <div class="canvas-container glass-panel">
+                            <canvas id="designer-canvas" width="800" height="600"></canvas>
+                        </div>
+
+                        <div class="designer-bottom-tabs">
+                            <div class="tab-selectors">
+                                <button class="b-tab active" data-subtab="subtab-zpl">Código ZPL Generado</button>
+                                <button class="b-tab" data-subtab="subtab-labelary" id="btn-trigger-labelary">Vista Previa Zebra (Fidelidad Real)</button>
+                            </div>
+                            <div class="subtab-content active" id="subtab-zpl">
+                                <div class="zpl-viewer-container">
+                                    <pre><code id="zpl-code-output">^XA...^XZ</code></pre>
+                                    <button class="btn btn-secondary btn-xs btn-copy-zpl" id="btn-copy-zpl">
+                                        <span class="material-icons-round">content_copy</span> Copiar ZPL
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="subtab-content" id="subtab-labelary">
+                                <div class="labelary-preview-container">
+                                    <div class="loader" id="labelary-loader" style="display:none;"></div>
+                                    <img id="labelary-preview-img" src="" alt="Vista previa de impresora real Zebra GK420d" />
+                                    <div class="labelary-placeholder" id="labelary-placeholder">
+                                        <span class="material-icons-round">cloud_sync</span>
+                                        <p>Haga clic en la pestaña para cargar la vista previa real mediante el emulador de red Labelary.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Element Properties Sidebar -->
+                    <div class="designer-properties glass-panel" id="properties-panel">
+                        <h3>Propiedades</h3>
+                        <div class="empty-properties-state" id="properties-empty">
+                            <span class="material-icons-round">ads_click</span>
+                            <p>Seleccione un elemento del lienzo para editar sus propiedades.</p>
+                        </div>
+                        
+                        <form class="properties-form" id="properties-form" style="display:none;">
+                            <input type="hidden" id="prop-id">
+                            
+                            <div class="form-row">
+                                <label for="prop-type">Tipo</label>
+                                <input type="text" id="prop-type" class="form-input" disabled>
+                            </div>
+
+                            <div class="form-group-grid">
+                                <div class="form-row">
+                                    <label for="prop-x">Pos X (dots)</label>
+                                    <input type="number" id="prop-x" class="form-input">
+                                </div>
+                                <div class="form-row">
+                                    <label for="prop-y">Pos Y (dots)</label>
+                                    <input type="number" id="prop-y" class="form-input">
+                                </div>
+                            </div>
+
+                            <div class="form-row" id="row-prop-content">
+                                <label for="prop-content">Contenido</label>
+                                <textarea id="prop-content" class="form-input" rows="3"></textarea>
+                            </div>
+
+                            <div class="form-group-grid" id="row-prop-dimensions">
+                                <div class="form-row" id="col-prop-w">
+                                    <label for="prop-w" id="lbl-prop-w">Ancho</label>
+                                    <input type="number" id="prop-w" class="form-input">
+                                </div>
+                                <div class="form-row" id="col-prop-h">
+                                    <label for="prop-h">Alto</label>
+                                    <input type="number" id="prop-h" class="form-input">
+                                </div>
+                            </div>
+
+                            <div class="form-group-grid">
+                                <div class="form-row" id="row-prop-size">
+                                    <label for="prop-size" id="lbl-prop-size">Tamaño</label>
+                                    <input type="number" id="prop-size" class="form-input" min="1" max="100">
+                                </div>
+                                <div class="form-row" id="row-prop-rotation">
+                                    <label for="prop-rotation">Rotación</label>
+                                    <select id="prop-rotation" class="form-input">
+                                        <option value="0">0° (Normal)</option>
+                                        <option value="90">90°</option>
+                                        <option value="180">180°</option>
+                                        <option value="270">270°</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row checkbox-row" id="row-prop-bold">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="prop-bold">
+                                    <span class="checkmark"></span>
+                                    Texto en Negrita
+                                </label>
+                            </div>
+
+                            <div class="properties-actions">
+                                <button type="button" class="btn btn-danger btn-full" id="btn-delete-element">
+                                    <span class="material-icons-round">delete</span> Eliminar Elemento
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: Mappings Table -->
+            <section id="tab-rules" class="tab-content">
+                <header class="section-header">
+                    <h1>Reglas de Extracción de Datos</h1>
+                    <p>Defina cómo buscar la información dentro del archivo TXT según las primeras 3 letras del archivo.</p>
+                </header>
+
+                <div class="rules-layout">
+                    <!-- Rule Prefixes list -->
+                    <div class="rules-sidebar glass-panel">
+                        <div class="panel-header">
+                            <h3>Prefijos (3 Letras)</h3>
+                            <button class="btn btn-primary btn-xs btn-icon" id="btn-add-prefix">
+                                <span class="material-icons-round">add</span> Nuevo
+                            </button>
+                        </div>
+                        <ul class="prefix-list" id="prefix-list-ul">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Mappings Table Editor -->
+                    <div class="rules-editor glass-panel">
+                        <div class="panel-header">
+                            <h2>Configuración de Reglas para Prefijo: <span id="current-prefix-label" class="neon-text">PRD</span></h2>
+                            <div class="btn-group" style="display: flex; gap: 8px;">
+                                <button class="btn btn-secondary btn-sm btn-icon" id="btn-add-variable" type="button">
+                                    <span class="material-icons-round">add_box</span> Agregar Variable
+                                </button>
+                                <button class="btn btn-secondary btn-sm btn-icon" id="btn-duplicate-prefix" type="button">
+                                    <span class="material-icons-round">content_copy</span> Duplicar Prefijo
+                                </button>
+                                <button class="btn btn-danger btn-sm btn-icon" id="btn-delete-prefix" type="button">
+                                    <span class="material-icons-round">delete_forever</span> Eliminar Prefijo
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Variable</th>
+                                        <th>Método de Extracción</th>
+                                        <th>Configuración del Método</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="rules-tbody">
+                                    <!-- Populated dynamically based on config by app.js -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="panel-actions">
+                            <button class="btn btn-primary" id="btn-save-rules">
+                                <span class="material-icons-round">check_circle</span> Guardar Reglas de Extracción
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Panel -->
+                    <div class="rules-simulator glass-panel">
+                        <h3>Simulador de Parseo de TXT</h3>
+                        <p>Copie y pegue aquí el contenido de un archivo <code>.txt</code> de ejemplo para ver cómo se extraen los datos según las reglas actuales.</p>
+                        
+                        <div class="form-row">
+                            <label for="sim-input">Contenido del TXT de Prueba:</label>
+                            <textarea id="sim-input" class="form-input txt-editor" rows="8" placeholder="SD: Sector A&#10;COD: PROD-102&#10;FECHA: 2026-05-29 16:50&#10;DESC: Tornillos Acero 1 Pulgada&#10;QR: https://empresa.com/p/PROD-102"></textarea>
+                        </div>
+                        
+                        <button class="btn btn-secondary btn-full" id="btn-simulate-parse">
+                            <span class="material-icons-round">play_arrow</span> Probar Regla sobre este Texto
+                        </button>
+
+                        <div class="sim-results" id="sim-results" style="display:none;">
+                            <h4>Resultado de la Extracción:</h4>
+                            <div class="result-grid" id="sim-results-grid">
+                                <!-- Renderizado dinámico desde app.js -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: Settings -->
+            <section id="tab-settings" class="tab-content">
+                <header class="section-header">
+                    <h1>Configuración General</h1>
+                    <p>Gestione la conexión a la impresora ZebraGK420d, resolución ZPL y directorios locales.</p>
+                </header>
+
+                <div class="settings-grid">
+                    <!-- Form Printer Settings -->
+                    <div class="settings-card glass-panel">
+                        <h2>Conexión de la Impresora Zebra</h2>
+                        <form id="form-printer-settings">
+                            <div class="form-row">
+                                <label for="set-print-mode">Modo de Conexión</label>
+                                <select id="set-print-mode" class="form-input">
+                                    <option value="network">Red Local TCP/IP (Recomendado)</option>
+                                    <option value="usb">Conexión USB de Windows (Raw queue)</option>
+                                </select>
+                            </div>
+
+                            <div id="settings-group-network">
+                                <div class="form-group-grid">
+                                    <div class="form-row">
+                                        <label for="set-print-ip">Dirección IP de la Impresora</label>
+                                        <input type="text" id="set-print-ip" class="form-input" placeholder="192.168.1.100">
+                                    </div>
+                                    <div class="form-row">
+                                        <label for="set-print-port">Puerto TCP</label>
+                                        <input type="number" id="set-print-port" class="form-input" value="9100">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="settings-group-usb" style="display:none;">
+                                <div class="form-row">
+                                    <label for="set-print-usb-name">Nombre de la Impresora en Windows (Exacto)</label>
+                                    <input type="text" id="set-print-usb-name" class="form-input" placeholder="ZDesigner GK420d">
+                                    <small class="tip">Debe coincidir exactamente con el nombre de su impresora en "Dispositivos e Impresoras" de Windows.</small>
+                                </div>
+                            </div>
+
+                            <div class="form-group-grid">
+                                <div class="form-row">
+                                    <label for="set-print-dpi">Resolución del Cabezal (DPI)</label>
+                                    <select id="set-print-dpi" class="form-input">
+                                        <option value="203">203 DPI (Estándar GK420t/GK420d)</option>
+                                        <option value="300">300 DPI (Alta resolución)</option>
+                                        <option value="600">600 DPI (Ultra alta resolución)</option>
+                                    </select>
+                                </div>
+                                <div class="form-row">
+                                    <label for="set-label-size">Tamaño de la Etiqueta (Dots)</label>
+                                    <div class="dots-display"><span id="lbl-dpi-w">800</span> x <span id="lbl-dpi-h">600</span> dots</div>
+                                </div>
+                            </div>
+
+                            <div class="form-group-grid">
+                                <div class="form-row">
+                                    <label for="set-label-width">Ancho Etiqueta (mm)</label>
+                                    <input type="number" id="set-label-width" class="form-input" value="100">
+                                </div>
+                                <div class="form-row">
+                                    <label for="set-label-height">Alto Etiqueta (mm)</label>
+                                    <input type="number" id="set-label-height" class="form-input" value="76">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <span class="material-icons-round">save</span> Guardar Configuración de Impresora
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Directory and Status Info -->
+                    <div class="settings-card glass-panel flex-column-justify">
+                        <div>
+                            <h2>Información del Servicio local</h2>
+                            <p>El backend en PowerShell está ejecutando un servidor local asíncrono y monitor de archivos que no requiere internet.</p>
+                            
+                            <form id="form-directory-settings" class="directory-status">
+                                <h3>Rutas Locales del Sistema:</h3>
+                                <div class="form-row" style="margin-bottom: 10px;">
+                                    <label for="set-pending-dir">Carpeta Pendientes (TXT Entrada):</label>
+                                    <input type="text" id="set-pending-dir" class="form-input">
+                                    <small class="tip">Ruta relativa (ej. pending) o absoluta (ej. C:\Entrada).</small>
+                                </div>
+                                <div class="form-row" style="margin-bottom: 10px;">
+                                    <label for="set-printed-dir">Carpeta Procesados (TXT Salida):</label>
+                                    <input type="text" id="set-printed-dir" class="form-input">
+                                    <small class="tip">Ruta relativa (ej. printed) o absoluta (ej. C:\Procesados).</small>
+                                </div>
+                                <div class="dir-item" style="margin-top: 10px;">
+                                    <span class="label">Historial de Operaciones (Logs):</span>
+                                    <code id="info-logs-file" style="font-size: 10px;">C:\Users\...\TXTtoPrint\logs\print_history.jsonl</code>
+                                </div>
+                                <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
+                                    <button type="submit" class="btn btn-secondary btn-sm" id="btn-save-dir-settings">
+                                        <span class="material-icons-round">save</span> Guardar Rutas
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="diagnostics-card">
+                            <h3>Prueba de Diagnóstico Zebra</h3>
+                            <p>Realice un ping de conexión rápido con la impresora.</p>
+                            <button class="btn btn-secondary btn-icon" id="btn-test-printer-conn">
+                                <span class="material-icons-round">network_check</span> Probar Conectividad
+                            </button>
+                            <div class="diagnostics-result" id="diag-res" style="display:none;">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configuración de TXT de Salida -->
+                <div class="glass-panel" style="margin-top: 20px;">
+                    <div class="panel-header" style="border-bottom: 1px solid var(--glass-border); padding-bottom: 8px; margin-bottom: 14px;">
+                        <h2 style="font-size: 16px; font-weight: 600; color: var(--text-primary);">Archivo TXT de Salida (Resultados)</h2>
+                    </div>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.4;">
+                        Configure la generación automática de archivos de texto con los resultados del parseo al momento de realizar la impresión.
+                    </p>
+                    
+                    <form id="form-output-settings">
+                        <div class="form-row checkbox-row">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="set-out-enabled">
+                                <span class="checkmark"></span>
+                                <strong>Habilitar Generación de TXT de Salida</strong>
+                            </label>
+                        </div>
+                        
+                        <div id="output-settings-fields" style="display: none; flex-direction: column; gap: 14px;">
+                            <div class="form-group-grid">
+                                <div class="form-row">
+                                    <label for="set-out-dir">Carpeta de Destino</label>
+                                    <input type="text" id="set-out-dir" class="form-input" placeholder="results">
+                                    <small class="tip">Ruta relativa al servidor o absoluta (ej. results o C:\impresiones\resultados).</small>
+                                </div>
+                                <div class="form-row">
+                                    <label for="set-out-filename">Plantilla para el Nombre de Archivo</label>
+                                    <input type="text" id="set-out-filename" class="form-input" placeholder="resultado_{{codigo_producto}}.txt">
+                                    <small class="tip">Use llaves para variables dinámicas (ej. resultado_{{codigo_producto}}_{{fecha_hora}}.txt).</small>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <label for="set-out-content">Plantilla para el Contenido del TXT</label>
+                                <textarea id="set-out-content" class="form-input txt-editor" rows="6" placeholder="FECHA: {{fecha_hora}}&#10;CODIGO: {{codigo_producto}}&#10;DESCRIPCION: {{descripcion}}"></textarea>
+                                <small class="tip">Personalice las líneas del archivo de salida. Soporta todas las variables activas del sistema.</small>
+                            </div>
+                            
+                            <div class="variables-helper" style="margin-top: 4px;">
+                                <label style="font-size: 11px; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px;">Variables sugeridas para utilizar:</label>
+                                <div style="display: flex; flex-wrap: wrap; gap: 6px;" id="output-vars-helper-container">
+                                    <!-- Populated by app.js -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 18px; display: flex; justify-content: flex-end;">
+                            <button type="submit" class="btn btn-primary" id="btn-save-output-settings" style="min-width: 220px;">
+                                <span class="material-icons-round">save</span> Guardar Configuración de Salida
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- TAB: Manual de Uso -->
+            <section id="tab-manual" class="tab-content">
+                <header class="section-header">
+                    <h1>Manual de Uso y Ayuda</h1>
+                    <p>Guía completa para configurar, diseñar y operar la solución ZebraLink de forma autónoma.</p>
+                </header>
+
+                <div class="glass-panel" style="margin-bottom: 20px; display: flex; flex-direction: column; gap: 24px; max-width: 950px; line-height: 1.6; padding: 28px;">
+                    
+                    <div class="manual-section">
+                        <h2 style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: #0284c7; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">
+                            <span class="material-icons-round">explore</span> 1. Introducción a ZebraLink
+                        </h2>
+                        <p style="color: var(--text-muted); font-size: 13.5px;">
+                            ZebraLink es una herramienta local e interactiva que automatiza la lectura de archivos de texto (<code>.txt</code>), extrae datos dinámicos mediante reglas y genera etiquetas listas para imprimir en impresoras Zebra (ZPL). El backend en PowerShell monitorea una carpeta en tiempo real y ejecuta las tareas de impresión de manera transparente en segundo plano.
+                        </p>
+                    </div>
+
+                    <div class="manual-section" style="border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                        <h2 style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: #0284c7; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">
+                            <span class="material-icons-round">auto_awesome</span> 2. Diseñador Visual de Etiquetas
+                        </h2>
+                        <p style="color: var(--text-muted); font-size: 13.5px; margin-bottom: 10px;">
+                            En esta pestaña puedes diagramar la etiqueta arrastrando elementos de manera visual:
+                        </p>
+                        <ul style="color: var(--text-muted); font-size: 13px; margin-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                            <li><strong>Agregar Elementos:</strong> Usa el panel izquierdo para añadir Textos, Códigos de barras (Code 128), Códigos QR, Rectángulos o Líneas separadoras.</li>
+                            <li><strong>Arrastrar y Redimensionar:</strong> Haz clic sobre cualquier elemento para seleccionarlo y arrástralo. Para redimensionarlo o ajustar el tamaño de fuente, mantén presionado y arrastra el tirador celeste de la esquina inferior derecha.</li>
+                            <li><strong>Propiedades:</strong> En el menú derecho, cambia rotaciones (90°, 180°, 270°), fuentes, espesor de bordes o pon textos en negrita. Presiona la tecla <kbd style="background:#e2e8f0; padding:2px 5px; border-radius:3px;">Supr</kbd> (o <code>Eliminar Elemento</code>) para borrar.</li>
+                            <li><strong>Variables Dinámicas:</strong> Escribe variables del sistema entre llaves dobles en tus textos o códigos (ej: <code>{{codigo_producto}}</code>). Al hacer clic sobre los badges celestes del panel izquierdo se copiarán/insertarán automáticamente en el campo de texto seleccionado.</li>
+                            <li><strong>Simulador TXT en el Diseñador:</strong> Pega el texto de un archivo real abajo del panel izquierdo, selecciona su prefijo y haz clic en <code>Aplicar Datos al Canvas</code> para previsualizar al instante cómo se vería la etiqueta real con los datos reales en pantalla.</li>
+                        </ul>
+                    </div>
+
+                    <div class="manual-section" style="border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                        <h2 style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: #0284c7; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">
+                            <span class="material-icons-round">table_chart</span> 3. Reglas de Mapeo (Prefijos)
+                        </h2>
+                        <p style="color: var(--text-muted); font-size: 13.5px; margin-bottom: 10px;">
+                            ZebraLink lee las primeras <strong>3 letras del nombre del archivo</strong> entrante como prefijo de mapeo (ej. un archivo llamado <code>PRD_001.txt</code> busca la regla <code>PRD</code>). Puedes configurar métodos independientes de extracción para cada variable:
+                        </p>
+                        <ul style="color: var(--text-muted); font-size: 13px; margin-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                            <li><strong>Línea del TXT exacta:</strong> Obtiene todo el texto de una línea específica (ej: Línea 1).</li>
+                            <li><strong>Buscar prefijo (Clave: Valor):</strong> Busca un tag clave (ej: <code>COD:</code>) en el archivo y toma el valor a su derecha.</li>
+                            <li><strong>Dividir por delimitador:</strong> Divide la línea seleccionada por un separador (ej: tabulación <code>\t</code> o punto y coma <code>;</code>) y extrae una columna o índice de valor. Soporta unir columnas con coma (ej. índice: <code>0,1</code>).</li>
+                            <li><strong>Posición Fija (Substring):</strong> Extrae un texto recortando desde una posición inicial y con un largo fijo (ej: Línea 1, Inicio: 15, Largo: 10).</li>
+                        </ul>
+                    </div>
+
+                    <div class="manual-section" style="border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                        <h2 style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: #0284c7; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">
+                            <span class="material-icons-round">description</span> 4. Generación de Archivos de Salida (TXT Resultados)
+                        </h2>
+                        <p style="color: var(--text-muted); font-size: 13.5px; margin-bottom: 10px;">
+                            En **Configuración**, puedes activar la opción de generar un archivo TXT de salida. Se creará automáticamente en la carpeta de destino que elijas cada vez que coloques un archivo a imprimir en la carpeta de pendientes:
+                        </p>
+                        <ul style="color: var(--text-muted); font-size: 13px; margin-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                            <li><strong>Ubicación:</strong> Soporta rutas locales relativas o rutas de red absolutas (ej. <code>C:\Users\nramirez\Pictures\Screenshots</code>).</li>
+                            <li><strong>Nombre Personalizado:</strong> Admite variables en el nombre (ej: <code>resultado_{{codigo_producto}}_{{timestamp}}.txt</code>).</li>
+                            <li><strong>Contenido:</strong> Escribe tu propia plantilla. Usa el ayudante de variables interactivo haciendo clic sobre las variables sugeridas en el panel para inyectarlas directamente al cursor.</li>
+                        </ul>
+                    </div>
+
+                    <div class="manual-section" style="border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                        <h2 style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: #0284c7; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">
+                            <span class="material-icons-round">settings</span> 5. Configuración de Impresora y Carpetas de Sistema
+                        </h2>
+                        <ul style="color: var(--text-muted); font-size: 13px; margin-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                            <li><strong>Conexión de Impresora:</strong> Soporte dual en <strong>Red (TCP/IP puerto 9100)</strong> ingresando la IP, o en <strong>USB (Windows Raw queue)</strong> ingresando el nombre exacto de la impresora en tu sistema (ej. <code>ZDesigner GK420d</code>).</li>
+                            <li><strong>Ajustes del papel (Etiqueta):</strong> Define el DPI físico de tu cabezal de impresión (203 / 300 / 600 DPI) y las dimensiones en milímetros para que el lienzo de diseño e impresión escale de forma impecable en dots.</li>
+                            <li><strong>Carpetas Modificables de Entrada y Salida:</strong> Modifica desde qué carpeta el monitor busca los TXT de entrada (ej. <code>pending</code>) y a dónde los mueve después de procesados (ej. <code>printed</code>) guardando los cambios al instante.</li>
+                        </ul>
+                    </div>
+
+                    <div class="manual-section" style="border-top: 1px solid var(--glass-border); padding-top: 20px;">
+                        <h2 style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: #0284c7; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">
+                            <span class="material-icons-round">contact_support</span> 6. Resolución de Problemas y Diagnóstico
+                        </h2>
+                        <ul style="color: var(--text-muted); font-size: 13px; margin-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                            <li><strong>La impresora no responde:</strong> Verifica la pestaña <code>Configuración</code> y haz clic en <code>Probar Conectividad</code>. Te dirá si el servidor de PowerShell detecta conexión TCP o si encuentra la cola USB registrada.</li>
+                            <li><strong>Los archivos no se mueven de pendientes:</strong> Comprueba el indicador de estado del servidor en la parte inferior de la barra de navegación izquierda. Si el backend local está apagado, asegúrate de iniciar la aplicación con <code>start.bat</code>.</li>
+                            <li><strong>Historial:</strong> Revisa la pestaña de <code>Dashboard</code> para verificar el historial detallado de éxitos, fallos de red y reimprimir con un solo clic.</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Dialog for Adding new Prefix -->
+    <div class="dialog-backdrop" id="prefix-dialog" style="display:none;">
+        <div class="dialog-box glass-panel">
+            <h3>Agregar Nuevo Prefijo</h3>
+            <p>Escriba un prefijo de 3 letras. Los nombres de archivo que comiencen con estas 3 letras usarán esta nueva configuración.</p>
+            <div class="form-row">
+                <label for="new-prefix-input">Prefijo (Exactamente 3 letras):</label>
+                <input type="text" id="new-prefix-input" class="form-input uppercase-input" maxlength="3" placeholder="P. ej., IMP, ART, LOC">
+            </div>
+            <div class="dialog-actions">
+                <button class="btn btn-secondary" id="btn-dialog-cancel">Cancelar</button>
+                <button class="btn btn-primary" id="btn-dialog-add">Crear Prefijo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dialog for Duplicating Prefix -->
+    <div class="dialog-backdrop" id="duplicate-prefix-dialog" style="display:none;">
+        <div class="dialog-box glass-panel">
+            <h3>Duplicar Prefijo: <span id="source-prefix-label" class="neon-text">PRD</span></h3>
+            <p>Escriba el nombre del nuevo prefijo (exactamente 3 letras). Se copiarán todas las reglas de extracción del prefijo actual.</p>
+            <div class="form-row">
+                <label for="new-duplicate-prefix-input">Nuevo Prefijo (Exactamente 3 letras):</label>
+                <input type="text" id="new-duplicate-prefix-input" class="form-input uppercase-input" maxlength="3" placeholder="P. ej., PR2, COP, TMP">
+            </div>
+            <div class="dialog-actions">
+                <button class="btn btn-secondary" id="btn-dup-dialog-cancel">Cancelar</button>
+                <button class="btn btn-primary" id="btn-dup-dialog-copy">Duplicar Reglas</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dialog for Adding new Variable -->
+    <div class="dialog-backdrop" id="variable-dialog" style="display:none;">
+        <div class="dialog-box glass-panel">
+            <h3>Agregar Nueva Variable</h3>
+            <p>Escriba el nombre de la nueva variable (use letras minúsculas, números y guiones bajos, sin espacios).</p>
+            <div class="form-row">
+                <label for="new-var-input">Nombre de Variable:</label>
+                <input type="text" id="new-var-input" class="form-input" placeholder="P. ej., lote, peso, operario">
+            </div>
+            <div class="dialog-actions">
+                <button class="btn btn-secondary" id="btn-var-dialog-cancel">Cancelar</button>
+                <button class="btn btn-primary" id="btn-var-dialog-add">Crear Variable</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core App Logic -->
+    <script src="js/designer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
